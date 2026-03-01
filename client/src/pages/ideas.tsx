@@ -17,10 +17,10 @@ import { useToast } from "@/hooks/use-toast";
 import { Plus, Lightbulb, Pencil, Trash2, Search } from "lucide-react";
 
 const statusConfig: Record<string, { label: string; color: string }> = {
-  raw: { label: "Raw", color: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400" },
-  exploring: { label: "Exploring", color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400" },
-  prototyping: { label: "Prototyping", color: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-400" },
-  shelved: { label: "Shelved", color: "bg-gray-100 text-gray-500 dark:bg-gray-800 dark:text-gray-500" },
+  raw: { label: "Raw", color: "bg-slate-800 text-slate-400" },
+  exploring: { label: "Exploring", color: "bg-blue-900/40 text-blue-400" },
+  prototyping: { label: "Prototyping", color: "bg-orange-900/40 text-orange-400" },
+  shelved: { label: "Shelved", color: "bg-gray-800 text-gray-500" },
 };
 
 const formSchema = insertIdeaSchema.extend({ tagsRaw: z.string().optional() });
@@ -36,34 +36,20 @@ function IdeaForm({ defaultValues, onSubmit, isPending }: { defaultValues?: Part
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="title" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Title</FormLabel>
-            <FormControl><Input placeholder="Idea name" data-testid="input-idea-title" {...field} /></FormControl>
-            <FormMessage />
-          </FormItem>
+          <FormItem><FormLabel>Title</FormLabel><FormControl><Input placeholder="Idea name" data-testid="input-idea-title" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="description" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Description</FormLabel>
-            <FormControl><Textarea placeholder="Describe the idea, the problem it solves, or any initial thoughts..." rows={4} data-testid="input-idea-description" {...field} /></FormControl>
-            <FormMessage />
-          </FormItem>
+          <FormItem><FormLabel>Description</FormLabel><FormControl><Textarea placeholder="Describe the idea, the problem it solves..." rows={4} data-testid="input-idea-description" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <div className="grid grid-cols-2 gap-4">
           <FormField control={form.control} name="category" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Category</FormLabel>
-              <FormControl><Input placeholder="e.g. AI, Community" data-testid="input-idea-category" {...field} /></FormControl>
-              <FormMessage />
-            </FormItem>
+            <FormItem><FormLabel>Category</FormLabel><FormControl><Input placeholder="e.g. AI, Community" data-testid="input-idea-category" {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="status" render={({ field }) => (
             <FormItem>
               <FormLabel>Status</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger data-testid="select-idea-status"><SelectValue /></SelectTrigger>
-                </FormControl>
+                <FormControl><SelectTrigger data-testid="select-idea-status"><SelectValue /></SelectTrigger></FormControl>
                 <SelectContent>
                   <SelectItem value="raw">Raw</SelectItem>
                   <SelectItem value="exploring">Exploring</SelectItem>
@@ -76,17 +62,44 @@ function IdeaForm({ defaultValues, onSubmit, isPending }: { defaultValues?: Part
           )} />
         </div>
         <FormField control={form.control} name="tagsRaw" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Tags <span className="text-muted-foreground text-xs">(comma separated)</span></FormLabel>
-            <FormControl><Input placeholder="AI, Mobile, B2C" data-testid="input-idea-tags" {...field} /></FormControl>
-            <FormMessage />
-          </FormItem>
+          <FormItem><FormLabel>Tags <span className="text-muted-foreground text-xs">(comma separated)</span></FormLabel><FormControl><Input placeholder="AI, Mobile, B2C" data-testid="input-idea-tags" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <DialogFooter>
           <Button type="submit" disabled={isPending} data-testid="button-save-idea">{isPending ? "Saving..." : "Save Idea"}</Button>
         </DialogFooter>
       </form>
     </Form>
+  );
+}
+
+function IdeaCard({ idea, onEdit, onDelete }: { idea: Idea; onEdit: () => void; onDelete: () => void }) {
+  const config = statusConfig[idea.status] ?? statusConfig.raw;
+  return (
+    <div
+      className="group rounded-xl hover-elevate p-5"
+      style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
+      data-testid={`card-idea-${idea.id}`}
+    >
+      <div className="flex items-start justify-between gap-2 mb-2">
+        <h3 className="font-semibold text-foreground text-sm leading-snug flex-1">{idea.title}</h3>
+        <span className={`text-xs px-2 py-0.5 rounded-full font-medium flex-shrink-0 ${config.color}`}>{config.label}</span>
+      </div>
+      <Badge variant="outline" className="mb-3 text-xs">{idea.category}</Badge>
+      <p className="text-sm text-foreground/60 line-clamp-3 mb-4">{idea.description}</p>
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {idea.tags.slice(0, 3).map(tag => (
+            <span key={tag} className="text-xs px-2 py-0.5 rounded-full" style={{ background: "rgba(255,255,255,0.07)", color: "hsl(var(--foreground) / 0.8)" }}>
+              {tag}
+            </span>
+          ))}
+        </div>
+        <div className="flex gap-1">
+          <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-idea-${idea.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
+          <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-idea-${idea.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -134,9 +147,9 @@ export default function Ideas() {
   }, {});
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div className="max-w-5xl mx-auto px-6 py-8">
-        <div className="flex items-center justify-between gap-4 mb-8">
+    <div className="min-h-screen pt-20 pb-16 px-6">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex items-center justify-between gap-4 mb-8 pt-6">
           <div>
             <h1 className="text-2xl font-bold text-foreground">Ideas</h1>
             <p className="text-muted-foreground text-sm mt-0.5">Capture, track, and develop your best ideas</p>
@@ -161,9 +174,7 @@ export default function Ideas() {
         </div>
 
         {isLoading ? (
-          <div className="space-y-3">
-            {Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-32 rounded-md" />)}
-          </div>
+          <div className="space-y-3">{Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} className="h-32 rounded-xl" />)}</div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <Lightbulb className="w-10 h-10 text-muted-foreground mb-3" />
@@ -178,11 +189,13 @@ export default function Ideas() {
               return (
                 <div key={status}>
                   <div className="flex items-center gap-2 mb-3">
-                    <span className={`text-xs px-2 py-0.5 rounded-md font-medium ${config.color}`}>{config.label}</span>
+                    <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${config.color}`}>{config.label}</span>
                     <span className="text-xs text-muted-foreground">{items.length} {items.length === 1 ? "idea" : "ideas"}</span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {items.map(idea => <IdeaCard key={idea.id} idea={idea} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />)}
+                    {items.map(idea => (
+                      <IdeaCard key={idea.id} idea={idea} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />
+                    ))}
                   </div>
                 </div>
               );
@@ -190,16 +203,16 @@ export default function Ideas() {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filtered.map(idea => <IdeaCard key={idea.id} idea={idea} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />)}
+            {filtered.map(idea => (
+              <IdeaCard key={idea.id} idea={idea} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />
+            ))}
           </div>
         )}
       </div>
 
       <Dialog open={showDialog} onOpenChange={(open) => { setShowDialog(open); if (!open) setEditing(null); }}>
         <DialogContent className="max-w-lg">
-          <DialogHeader>
-            <DialogTitle>{editing ? "Edit Idea" : "Capture an Idea"}</DialogTitle>
-          </DialogHeader>
+          <DialogHeader><DialogTitle>{editing ? "Edit Idea" : "Capture an Idea"}</DialogTitle></DialogHeader>
           <IdeaForm
             defaultValues={editing ? { ...editing, tagsRaw: editing.tags.join(", ") } : undefined}
             onSubmit={handleSubmit}
@@ -207,29 +220,6 @@ export default function Ideas() {
           />
         </DialogContent>
       </Dialog>
-    </div>
-  );
-}
-
-function IdeaCard({ idea, onEdit, onDelete }: { idea: Idea; onEdit: () => void; onDelete: () => void }) {
-  const config = statusConfig[idea.status] ?? statusConfig.raw;
-  return (
-    <div className="group rounded-md border border-border bg-card hover-elevate p-5" data-testid={`card-idea-${idea.id}`}>
-      <div className="flex items-start justify-between gap-2 mb-2">
-        <h3 className="font-semibold text-foreground text-sm leading-snug flex-1">{idea.title}</h3>
-        <span className={`text-xs px-2 py-0.5 rounded-md font-medium flex-shrink-0 ${config.color}`}>{config.label}</span>
-      </div>
-      <Badge variant="outline" className="mb-3 text-xs">{idea.category}</Badge>
-      <p className="text-sm text-muted-foreground line-clamp-3 mb-4">{idea.description}</p>
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-1.5">
-          {idea.tags.slice(0, 3).map(tag => <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>)}
-        </div>
-        <div className="flex gap-1">
-          <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-idea-${idea.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
-          <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-idea-${idea.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
-        </div>
-      </div>
     </div>
   );
 }

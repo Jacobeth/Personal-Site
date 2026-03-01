@@ -5,7 +5,6 @@ import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -14,27 +13,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { Plus, Link2, ExternalLink, Pencil, Trash2, Search, Github, Twitter, Linkedin, BookOpen, FileText } from "lucide-react";
 
-const iconMap: Record<string, any> = {
-  Github,
-  Twitter,
-  Linkedin,
-  BookOpen,
-  FileText,
-  Link2,
-};
+const iconMap: Record<string, any> = { Github, Twitter, Linkedin, BookOpen, FileText, Link2 };
 
 function LinkIcon({ name }: { name: string | null }) {
   const Icon = (name && iconMap[name]) ? iconMap[name] : Link2;
   return <Icon className="w-4 h-4" />;
 }
-
-const categoryColors: Record<string, string> = {
-  Social: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
-  Portfolio: "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400",
-  Tools: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
-  Writing: "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-  General: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400",
-};
 
 const formSchema = insertLinkSchema;
 type FormValues = z.infer<typeof formSchema>;
@@ -49,40 +33,20 @@ function LinkForm({ defaultValues, onSubmit, isPending }: { defaultValues?: Part
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField control={form.control} name="title" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Title</FormLabel>
-            <FormControl><Input placeholder="Link name" data-testid="input-link-title" {...field} /></FormControl>
-            <FormMessage />
-          </FormItem>
+          <FormItem><FormLabel>Title</FormLabel><FormControl><Input placeholder="Link name" data-testid="input-link-title" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="url" render={({ field }) => (
-          <FormItem>
-            <FormLabel>URL</FormLabel>
-            <FormControl><Input placeholder="https://" data-testid="input-link-url" {...field} /></FormControl>
-            <FormMessage />
-          </FormItem>
+          <FormItem><FormLabel>URL</FormLabel><FormControl><Input placeholder="https://" data-testid="input-link-url" {...field} /></FormControl><FormMessage /></FormItem>
         )} />
         <FormField control={form.control} name="description" render={({ field }) => (
-          <FormItem>
-            <FormLabel>Description <span className="text-muted-foreground text-xs">(optional)</span></FormLabel>
-            <FormControl><Input placeholder="What's this link for?" data-testid="input-link-description" {...field} value={field.value ?? ""} /></FormControl>
-            <FormMessage />
-          </FormItem>
+          <FormItem><FormLabel>Description <span className="text-muted-foreground text-xs">(optional)</span></FormLabel><FormControl><Input placeholder="What's this link for?" data-testid="input-link-description" {...field} value={field.value ?? ""} /></FormControl><FormMessage /></FormItem>
         )} />
         <div className="grid grid-cols-2 gap-4">
           <FormField control={form.control} name="category" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Category</FormLabel>
-              <FormControl><Input placeholder="Social, Tools, etc." data-testid="input-link-category" {...field} /></FormControl>
-              <FormMessage />
-            </FormItem>
+            <FormItem><FormLabel>Category</FormLabel><FormControl><Input placeholder="Social, Tools, etc." data-testid="input-link-category" {...field} /></FormControl><FormMessage /></FormItem>
           )} />
           <FormField control={form.control} name="icon" render={({ field }) => (
-            <FormItem>
-              <FormLabel>Icon <span className="text-muted-foreground text-xs">(optional)</span></FormLabel>
-              <FormControl><Input placeholder="Github, Twitter, etc." data-testid="input-link-icon" {...field} value={field.value ?? ""} /></FormControl>
-              <FormMessage />
-            </FormItem>
+            <FormItem><FormLabel>Icon <span className="text-muted-foreground text-xs">(optional)</span></FormLabel><FormControl><Input placeholder="Github, Twitter..." data-testid="input-link-icon" {...field} value={field.value ?? ""} /></FormControl><FormMessage /></FormItem>
           )} />
         </div>
         <DialogFooter>
@@ -90,6 +54,34 @@ function LinkForm({ defaultValues, onSubmit, isPending }: { defaultValues?: Part
         </DialogFooter>
       </form>
     </Form>
+  );
+}
+
+function LinkCard({ link, onEdit, onDelete }: { link: LinkType; onEdit: () => void; onDelete: () => void }) {
+  return (
+    <div
+      className="group rounded-xl hover-elevate p-4"
+      style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
+      data-testid={`card-link-${link.id}`}
+    >
+      <div className="flex items-start gap-3">
+        <div className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0" style={{ background: "rgba(255,255,255,0.08)" }}>
+          <LinkIcon name={link.icon} />
+        </div>
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-foreground text-sm truncate mb-1">{link.title}</h3>
+          {link.description && <p className="text-xs text-foreground/50 line-clamp-2 mb-2">{link.description}</p>}
+          <a href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs truncate" style={{ color: "hsl(192 100% 60%)" }} data-testid={`link-visit-${link.id}`}>
+            <ExternalLink className="w-3 h-3 flex-shrink-0" />
+            <span className="truncate">{link.url.replace(/^https?:\/\//, "")}</span>
+          </a>
+        </div>
+      </div>
+      <div className="flex items-center justify-end gap-1 mt-3 pt-2 border-t border-white/8">
+        <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-link-${link.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
+        <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-link-${link.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
+      </div>
+    </div>
   );
 }
 
@@ -138,9 +130,9 @@ export default function Links() {
   }, {});
 
   return (
-    <div className="h-full overflow-y-auto">
-      <div className="max-w-5xl mx-auto px-6 py-8">
-        <div className="flex items-center justify-between gap-4 mb-8">
+    <div className="min-h-screen pt-20 pb-16 px-6">
+      <div className="max-w-5xl mx-auto">
+        <div className="flex items-center justify-between gap-4 mb-8 pt-6">
           <div>
             <h1 className="text-2xl font-bold text-foreground">Links</h1>
             <p className="text-muted-foreground text-sm mt-0.5">Your bookmarks, social profiles, and important URLs</p>
@@ -165,7 +157,7 @@ export default function Links() {
 
         {isLoading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-md" />)}
+            {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-28 rounded-xl" />)}
           </div>
         ) : filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
@@ -182,7 +174,7 @@ export default function Links() {
             {Object.entries(grouped).map(([cat, items]) => (
               <div key={cat}>
                 <div className="flex items-center gap-2 mb-3">
-                  <span className={`text-xs px-2.5 py-1 rounded-md font-medium ${categoryColors[cat] ?? categoryColors.General}`}>{cat}</span>
+                  <span className="text-xs px-2.5 py-1 rounded-full font-medium" style={{ background: "rgba(255,255,255,0.08)", color: "hsl(var(--foreground) / 0.8)" }}>{cat}</span>
                   <span className="text-xs text-muted-foreground">{items.length} link{items.length !== 1 ? "s" : ""}</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -196,38 +188,10 @@ export default function Links() {
 
       <Dialog open={showDialog} onOpenChange={(open) => { setShowDialog(open); if (!open) setEditing(null); }}>
         <DialogContent className="max-w-md">
-          <DialogHeader>
-            <DialogTitle>{editing ? "Edit Link" : "Add Link"}</DialogTitle>
-          </DialogHeader>
+          <DialogHeader><DialogTitle>{editing ? "Edit Link" : "Add Link"}</DialogTitle></DialogHeader>
           <LinkForm defaultValues={editing ?? undefined} onSubmit={handleSubmit} isPending={createMutation.isPending || updateMutation.isPending} />
         </DialogContent>
       </Dialog>
-    </div>
-  );
-}
-
-function LinkCard({ link, onEdit, onDelete }: { link: LinkType; onEdit: () => void; onDelete: () => void }) {
-  return (
-    <div className="group rounded-md border border-border bg-card hover-elevate p-4" data-testid={`card-link-${link.id}`}>
-      <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
-          <LinkIcon name={link.icon} />
-        </div>
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <h3 className="font-semibold text-foreground text-sm truncate">{link.title}</h3>
-          </div>
-          {link.description && <p className="text-xs text-muted-foreground line-clamp-2 mb-2">{link.description}</p>}
-          <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-xs text-primary flex items-center gap-1 hover:underline truncate" data-testid={`link-visit-${link.id}`}>
-            <ExternalLink className="w-3 h-3 flex-shrink-0" />
-            <span className="truncate">{link.url.replace(/^https?:\/\//, "")}</span>
-          </a>
-        </div>
-      </div>
-      <div className="flex items-center justify-end gap-1 mt-3 pt-2 border-t border-border">
-        <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-link-${link.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
-        <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-link-${link.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
-      </div>
     </div>
   );
 }

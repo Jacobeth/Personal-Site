@@ -1,34 +1,37 @@
-# Personal Portfolio Hub
+# Jacob Hyrum Nelson — Personal Portfolio Hub
 
-A personal website that serves as a central hub for organizing and displaying projects, ideas, and external links.
+A dark navy personal website that serves as the central hub for Jacob's projects, ideas, and external links. The homepage is a polished landing page with a hero section, experience strip, and quick navigation to all inner sections.
 
-## Features
+## Design
+- Deep navy blue color scheme (`hsl(215 50% 7%)` background)
+- Cyan/teal primary accent (`hsl(192 100% 55%)`)
+- Top pill-style floating navigation bar
+- Subtle glass-morphism card effects with `rgba(255,255,255,0.04)` backgrounds
 
-- **Overview** - Dashboard with stats and highlights of featured projects and recent ideas
-- **Projects** - Full CRUD for projects with status tracking (active, in-progress, paused, idea), tags, categories, and featured flag
-- **Ideas** - Capture and track ideas by status (raw, exploring, prototyping, shelved)
-- **Links** - Bookmarks and external URLs organized by category with icon support
-- **Dark/Light mode** - Theme toggle persisted to localStorage
-- **Search + filter** - Search and filter by status/category on every section
+## Homepage Sections
+1. **Hero** — Name, title ("Builder and Chief Innovator"), bio, CTA buttons, headshot photo
+2. **Experience Strip** — Scrollable horizontal strip of companies (RBS, GOLDPoint, Fintilect, Uprightly) with hover tooltips showing role + description
+3. **Featured Projects** — Highlighted featured projects pulled from the API
+4. **Quick Links Row** — Navigation tiles to Projects, Ideas, and Links pages
+
+## Inner Pages
+- `/projects` — Full CRUD for projects (status, tags, categories, featured flag, URL)
+- `/ideas` — Ideas board with status grouping (raw, exploring, prototyping, shelved)
+- `/links` — Link bookmarks organized by category with icon support
 
 ## Architecture
-
 - **Frontend**: React + Vite + Wouter routing + TanStack Query + shadcn/ui + Tailwind CSS
-- **Backend**: Express.js with in-memory storage (MemStorage)
+- **Backend**: Express.js with in-memory storage (MemStorage) seeded with demo data
 - **Shared**: Drizzle schema + Zod types in `shared/schema.ts`
-
-## Pages
-
-- `/` - Overview/home dashboard
-- `/projects` - Projects management
-- `/ideas` - Ideas board
-- `/links` - Links hub
+- **No auth** — personal/private tool, no user accounts
 
 ## Key Files
-
-- `shared/schema.ts` - Data models (projects, ideas, links, categories)
-- `server/storage.ts` - MemStorage implementation + seed data
-- `server/routes.ts` - REST API routes
-- `client/src/App.tsx` - App shell with sidebar layout
-- `client/src/components/app-sidebar.tsx` - Navigation sidebar
-- `client/src/pages/` - Page components
+- `shared/schema.ts` — Data models (projects, ideas, links, categories)
+- `server/storage.ts` — MemStorage + seed data
+- `server/routes.ts` — REST API routes (`/api/projects`, `/api/ideas`, `/api/links`)
+- `client/src/App.tsx` — App shell with TopNav
+- `client/src/components/top-nav.tsx` — Floating pill navigation
+- `client/src/pages/home.tsx` — Landing page with hero + experience strip
+- `client/src/index.css` — Dark navy design tokens
+- `client/public/images/jacob.png` — Headshot photo
+- `client/public/images/fintilect-logo.png` — Fintilect company logo
