@@ -82,7 +82,7 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
           <img
             src={company.logoImage}
             alt={company.name}
-            className="h-10 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+            className="h-16 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200"
             style={company.logoBlend
               ? { mixBlendMode: company.logoBlend }
               : { filter: "invert(1) brightness(2)" }
