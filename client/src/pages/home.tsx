@@ -22,6 +22,9 @@ const companies = [
     role: "Loan Origination Specialist",
     description: "Managed software and website-enhancing projects for high-profile clients. Triaged communication between clients and development teams to ensure seamless delivery.",
     logoStyle: "font-bold text-xl tracking-wide text-yellow-400",
+    logoImage: "/images/goldpoint-logo.png",
+    logoBlend: "screen" as const,
+    logoSize: "h-16",
   },
   {
     id: "fintilect",
