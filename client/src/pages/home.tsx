@@ -66,15 +66,15 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
           style={{
             borderLeft: "6px solid transparent",
             borderRight: "6px solid transparent",
-            borderBottom: "6px solid rgba(255,255,255,0.12)",
+            borderBottom: "6px solid rgb(60, 90, 140)",
           }}
         />
         <div
           className="rounded-xl p-4 text-left"
           style={{
-            background: "rgb(8, 20, 50)",
-            border: "1px solid rgba(255,255,255,0.12)",
-            boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
+            background: "rgb(22, 48, 95)",
+            border: "1px solid rgb(60, 90, 140)",
+            boxShadow: "0 8px 32px rgb(0,0,0)",
           }}
         >
           <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">{company.role}</p>
