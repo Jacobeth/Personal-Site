@@ -40,6 +40,16 @@ const companies = [
     description: "Facilitated product assembly and drove design iteration — manufacturing parts for testing, R&D, and production with a focus on precision and efficiency.",
     logoStyle: "font-bold text-xl tracking-wide text-emerald-400",
   },
+  {
+    id: "fivestar",
+    name: "Five Star Line Striping",
+    shortName: "Five Star",
+    role: "Owner / Operator",
+    description: "Founded and operated a professional parking lot line striping business, managing all aspects from client acquisition and equipment operation to quality control and project delivery.",
+    logoStyle: "font-bold text-xl tracking-wide text-yellow-400",
+    logoImage: "/images/fivestar-logo.png",
+    logoBlend: "screen" as const,
+  },
 ];
 
 function ExperienceItem({ company }: { company: typeof companies[0] }) {
@@ -72,7 +82,11 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
           <img
             src={company.logoImage}
             alt={company.name}
-            className="h-8 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200 invert brightness-200"
+            className="h-10 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+            style={company.logoBlend
+              ? { mixBlendMode: company.logoBlend }
+              : { filter: "invert(1) brightness(2)" }
+            }
           />
         ) : (
           <span className={`${company.logoStyle} opacity-70 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap`}>
@@ -170,7 +184,7 @@ export default function Home() {
                   <div className="text-xs text-muted-foreground mt-0.5">Links</div>
                 </div>
                 <div className="text-center" data-testid="stat-companies">
-                  <div className="text-2xl font-bold text-foreground">4</div>
+                  <div className="text-2xl font-bold text-foreground">5</div>
                   <div className="text-xs text-muted-foreground mt-0.5">Companies</div>
                 </div>
               </div>
