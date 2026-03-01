@@ -72,7 +72,7 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
         <div
           className="rounded-xl p-4 text-left"
           style={{
-            background: "rgba(8, 20, 50, 0.95)",
+            background: "rgb(8, 20, 50)",
             border: "1px solid rgba(255,255,255,0.12)",
             boxShadow: "0 8px 32px rgba(0,0,0,0.6)",
           }}
