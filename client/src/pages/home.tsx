@@ -59,7 +59,15 @@ const companies = [
 function ExperienceItem({ company }: { company: typeof companies[0] }) {
   return (
     <div className="experience-item relative flex flex-col items-center flex-shrink-0 px-10 group cursor-default" style={{ zIndex: 0 }} data-testid={`experience-${company.id}`}>
-      <div className="experience-tooltip absolute bottom-full mb-4 w-72" style={{ zIndex: 9999 }}>
+      <div className="experience-tooltip absolute top-full mt-4 w-72" style={{ zIndex: 9999 }}>
+        <div
+          className="absolute left-1/2 -translate-x-1/2 bottom-full w-0 h-0"
+          style={{
+            borderLeft: "6px solid transparent",
+            borderRight: "6px solid transparent",
+            borderBottom: "6px solid rgba(255,255,255,0.12)",
+          }}
+        />
         <div
           className="rounded-xl p-4 text-left"
           style={{
@@ -71,14 +79,6 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
           <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">{company.role}</p>
           <p className="text-sm text-foreground/80 leading-relaxed">{company.description}</p>
         </div>
-        <div
-          className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0"
-          style={{
-            borderLeft: "6px solid transparent",
-            borderRight: "6px solid transparent",
-            borderTop: "6px solid rgba(255,255,255,0.12)",
-          }}
-        />
       </div>
 
       <div className="flex flex-col items-center gap-2 py-3 px-4 rounded-xl transition-colors duration-200 group-hover:bg-white/5">
