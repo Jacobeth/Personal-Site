@@ -49,6 +49,7 @@ const companies = [
     logoStyle: "font-bold text-xl tracking-wide text-yellow-400",
     logoImage: "/images/fivestar-logo.png",
     logoBlend: "screen" as const,
+    logoSize: "h-20",
   },
 ];
 
@@ -82,7 +83,7 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
           <img
             src={company.logoImage}
             alt={company.name}
-            className="h-16 object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200"
+            className={`${company.logoSize ?? "h-10"} object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200`}
             style={company.logoBlend
               ? { mixBlendMode: company.logoBlend }
               : { filter: "invert(1) brightness(2)" }
