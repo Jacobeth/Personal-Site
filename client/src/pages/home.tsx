@@ -299,9 +299,9 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
-              { href: "/projects", icon: FolderKanban, label: "Projects", count: projects?.length, sub: "All my work" },
+              { href: "/projects", icon: FolderKanban, label: "Projects", count: projects?.length, sub: "What I've done" },
               { href: "/ideas", icon: Lightbulb, label: "Ideas", count: ideas?.length, sub: "What I'm thinking" },
-              { href: "/links", icon: Link2, label: "Links", count: links?.length, sub: "Resources & profiles" },
+              { href: "/links", icon: Link2, label: "Links", count: links?.length, sub: "Where I'm at" },
             ].map(item => (
               <Link key={item.href} href={item.href}>
                 <div
