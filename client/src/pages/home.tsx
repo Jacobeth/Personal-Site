@@ -58,8 +58,8 @@ const companies = [
 
 function ExperienceItem({ company }: { company: typeof companies[0] }) {
   return (
-    <div className="experience-item relative flex flex-col items-center flex-shrink-0 px-10 group cursor-default" data-testid={`experience-${company.id}`}>
-      <div className="experience-tooltip absolute bottom-full mb-4 w-72 z-20">
+    <div className="experience-item relative flex flex-col items-center flex-shrink-0 px-10 group cursor-default" style={{ zIndex: 0 }} data-testid={`experience-${company.id}`}>
+      <div className="experience-tooltip absolute bottom-full mb-4 w-72" style={{ zIndex: 9999 }}>
         <div
           className="rounded-xl p-4 text-left"
           style={{
@@ -223,7 +223,7 @@ export default function Home() {
       </section>
 
       {/* Experience Strip */}
-      <section ref={experienceRef} className="py-16 px-8" data-testid="section-experience">
+      <section ref={experienceRef} className="relative py-16 px-8" style={{ zIndex: 10 }} data-testid="section-experience">
         <div className="max-w-6xl mx-auto">
           <p className="text-center text-muted-foreground text-sm mb-10 uppercase tracking-widest font-medium">
             Experience Working With
