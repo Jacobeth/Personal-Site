@@ -24,7 +24,7 @@ const companies = [
     logoStyle: "font-bold text-xl tracking-wide text-yellow-400",
     logoImage: "/images/goldpoint-logo.png",
     logoBlend: "screen" as const,
-    logoSize: "h-16",
+    logoSize: "h-24",
   },
   {
     id: "fintilect",
