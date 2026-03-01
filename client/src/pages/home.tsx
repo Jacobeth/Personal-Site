@@ -229,20 +229,15 @@ export default function Home() {
             Experience Working With
           </p>
 
-          <div
-            className="flex items-center overflow-x-auto pb-4 scrollbar-hide"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            <div className="flex items-stretch mx-auto">
-              {companies.map((company, index) => (
-                <div key={company.id} className="flex items-center">
-                  <ExperienceItem company={company} />
-                  {index < companies.length - 1 && (
-                    <div className="w-px h-12 bg-white/10 flex-shrink-0" />
-                  )}
-                </div>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-y-4">
+            {companies.map((company, index) => (
+              <div key={company.id} className="flex items-center">
+                <ExperienceItem company={company} />
+                {index < companies.length - 1 && (
+                  <div className="w-px h-12 bg-white/10 flex-shrink-0" />
+                )}
+              </div>
+            ))}
           </div>
         </div>
       </section>
