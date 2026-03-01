@@ -59,7 +59,7 @@ const companies = [
 
 function ExperienceItem({ company }: { company: typeof companies[0] }) {
   return (
-    <div className="experience-item relative flex flex-col items-center flex-shrink-0 px-10 group cursor-default" style={{ zIndex: 0 }} data-testid={`experience-${company.id}`}>
+    <div className="experience-item relative flex flex-col items-center flex-shrink-0 px-10 group cursor-default hover:z-50" data-testid={`experience-${company.id}`}>
       <div className="experience-tooltip absolute top-full mt-4 w-72" style={{ zIndex: 9999 }}>
         <div
           className="absolute left-1/2 -translate-x-1/2 bottom-full w-0 h-0"
