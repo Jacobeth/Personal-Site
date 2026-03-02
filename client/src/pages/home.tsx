@@ -227,7 +227,7 @@ export default function Home() {
       <section ref={experienceRef} className="relative py-16 px-8" style={{ zIndex: 10 }} data-testid="section-experience">
         <div className="max-w-6xl mx-auto">
           <p className="text-center text-muted-foreground text-sm mb-10 uppercase tracking-widest font-medium">
-            Experience Working With
+            Experience Working At
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-y-4">
