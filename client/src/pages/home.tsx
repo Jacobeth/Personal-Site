@@ -34,6 +34,7 @@ const companies = [
     description: "Led cross-functional teams to implement new features for clients. Built iOS apps for credit unions via Xcode, deployed code to remote servers, and scoped new web and mobile projects.",
     logoStyle: "font-bold text-xl tracking-wide text-foreground/90",
     logoImage: "/images/fintilect-logo.png",
+    logoBlend: "screen" as const,
     logoSize: "h-6",
   },
   {
