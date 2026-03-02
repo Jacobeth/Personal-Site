@@ -83,21 +83,23 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
       </div>
 
       <div className="flex flex-col items-center gap-2 py-3 px-4 rounded-xl transition-colors duration-200 group-hover:bg-white/5">
-        {company.logoImage ? (
-          <img
-            src={company.logoImage}
-            alt={company.name}
-            className={`${company.logoSize ?? "h-10"} object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200`}
-            style={company.logoBlend
-              ? { mixBlendMode: company.logoBlend }
-              : { filter: "invert(1) brightness(2)" }
-            }
-          />
-        ) : (
-          <span className={`${company.logoStyle} opacity-70 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap`}>
-            {company.shortName}
-          </span>
-        )}
+        <div className="h-24 flex items-center justify-center">
+          {company.logoImage ? (
+            <img
+              src={company.logoImage}
+              alt={company.name}
+              className={`${company.logoSize ?? "h-10"} object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-200`}
+              style={company.logoBlend
+                ? { mixBlendMode: company.logoBlend }
+                : { filter: "invert(1) brightness(2)" }
+              }
+            />
+          ) : (
+            <span className={`${company.logoStyle} opacity-70 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap`}>
+              {company.shortName}
+            </span>
+          )}
+        </div>
         <span className="text-xs text-muted-foreground">{company.role}</span>
       </div>
     </div>
