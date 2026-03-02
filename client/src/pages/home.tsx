@@ -32,9 +32,8 @@ const companies = [
     shortName: "Fintilect",
     role: "Implementation Project Manager",
     description: "Led cross-functional teams to implement new features for clients. Built iOS apps for credit unions via Xcode, deployed code to remote servers, and scoped new web and mobile projects.",
-    logoStyle: "font-bold text-xl tracking-wide text-foreground/90",
-    logoImage: "/images/fintilect-logo.png",
-    logoSize: "h-6",
+    logoStyle: "font-bold text-2xl tracking-wide text-foreground/90",
+    logoFirstLetterColor: "#b0160e",
   },
   {
     id: "uprightly",
@@ -94,6 +93,11 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
                 : { filter: "invert(1) brightness(2)" }
               }
             />
+          ) : company.logoFirstLetterColor ? (
+            <span className={`${company.logoStyle} opacity-70 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap`}>
+              <span style={{ color: company.logoFirstLetterColor }}>{company.shortName[0]}</span>
+              {company.shortName.slice(1)}
+            </span>
           ) : (
             <span className={`${company.logoStyle} opacity-70 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap`}>
               {company.shortName}
