@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { type Link as LinkType, type InsertLink, insertLinkSchema } from "@shared/schema";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useAdmin } from "@/contexts/admin-context";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -57,7 +58,7 @@ function LinkForm({ defaultValues, onSubmit, isPending }: { defaultValues?: Part
   );
 }
 
-function LinkCard({ link, onEdit, onDelete }: { link: LinkType; onEdit: () => void; onDelete: () => void }) {
+function LinkCard({ link, onEdit, onDelete, isAdmin }: { link: LinkType; onEdit: () => void; onDelete: () => void; isAdmin: boolean }) {
   return (
     <div
       className="group rounded-xl hover-elevate p-4"
@@ -77,16 +78,19 @@ function LinkCard({ link, onEdit, onDelete }: { link: LinkType; onEdit: () => vo
           </a>
         </div>
       </div>
-      <div className="flex items-center justify-end gap-1 mt-3 pt-2 border-t border-white/8">
-        <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-link-${link.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
-        <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-link-${link.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
-      </div>
+      {isAdmin && (
+        <div className="flex items-center justify-end gap-1 mt-3 pt-2 border-t border-white/8">
+          <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-link-${link.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
+          <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-link-${link.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
+        </div>
+      )}
     </div>
   );
 }
 
 export default function Links() {
   const { toast } = useToast();
+  const { isAdmin } = useAdmin();
   const [search, setSearch] = useState("");
   const [filterCat, setFilterCat] = useState("all");
   const [showDialog, setShowDialog] = useState(false);
@@ -137,9 +141,11 @@ export default function Links() {
             <h1 className="text-2xl font-bold text-foreground">Links</h1>
             <p className="text-muted-foreground text-sm mt-0.5">Your bookmarks, social profiles, and important URLs</p>
           </div>
-          <Button onClick={() => { setEditing(null); setShowDialog(true); }} data-testid="button-add-link">
-            <Plus className="w-4 h-4 mr-1.5" /> Add Link
-          </Button>
+          {isAdmin && (
+            <Button onClick={() => { setEditing(null); setShowDialog(true); }} data-testid="button-add-link">
+              <Plus className="w-4 h-4 mr-1.5" /> Add Link
+            </Button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-8">
@@ -167,7 +173,7 @@ export default function Links() {
           </div>
         ) : filterCat !== "all" ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map(link => <LinkCard key={link.id} link={link} onEdit={() => { setEditing(link); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(link.id)} />)}
+            {filtered.map(link => <LinkCard key={link.id} link={link} isAdmin={isAdmin} onEdit={() => { setEditing(link); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(link.id)} />)}
           </div>
         ) : (
           <div className="space-y-8">
@@ -178,7 +184,7 @@ export default function Links() {
                   <span className="text-xs text-muted-foreground">{items.length} link{items.length !== 1 ? "s" : ""}</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {items.map(link => <LinkCard key={link.id} link={link} onEdit={() => { setEditing(link); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(link.id)} />)}
+                  {items.map(link => <LinkCard key={link.id} link={link} isAdmin={isAdmin} onEdit={() => { setEditing(link); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(link.id)} />)}
                 </div>
               </div>
             ))}

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { type Project, type InsertProject, insertProjectSchema } from "@shared/schema";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useAdmin } from "@/contexts/admin-context";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -89,6 +90,7 @@ function ProjectForm({ defaultValues, onSubmit, isPending }: { defaultValues?: P
 
 export default function Projects() {
   const { toast } = useToast();
+  const { isAdmin } = useAdmin();
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
   const [showDialog, setShowDialog] = useState(false);
@@ -133,9 +135,11 @@ export default function Projects() {
             <h1 className="text-2xl font-bold text-foreground">Projects</h1>
             <p className="text-muted-foreground text-sm mt-0.5">Everything you're building, shipped, or planning</p>
           </div>
-          <Button onClick={() => { setEditing(null); setShowDialog(true); }} data-testid="button-add-project">
-            <Plus className="w-4 h-4 mr-1.5" /> Add Project
-          </Button>
+          {isAdmin && (
+            <Button onClick={() => { setEditing(null); setShowDialog(true); }} data-testid="button-add-project">
+              <Plus className="w-4 h-4 mr-1.5" /> Add Project
+            </Button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-6">
@@ -198,12 +202,16 @@ export default function Projects() {
                         </Button>
                       </a>
                     )}
-                    <Button variant="ghost" size="icon" onClick={() => { setEditing(project); setShowDialog(true); }} data-testid={`button-edit-project-${project.id}`}>
-                      <Pencil className="w-3.5 h-3.5" />
-                    </Button>
-                    <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(project.id)} data-testid={`button-delete-project-${project.id}`}>
-                      <Trash2 className="w-3.5 h-3.5 text-destructive" />
-                    </Button>
+                    {isAdmin && (
+                      <>
+                        <Button variant="ghost" size="icon" onClick={() => { setEditing(project); setShowDialog(true); }} data-testid={`button-edit-project-${project.id}`}>
+                          <Pencil className="w-3.5 h-3.5" />
+                        </Button>
+                        <Button variant="ghost" size="icon" onClick={() => deleteMutation.mutate(project.id)} data-testid={`button-delete-project-${project.id}`}>
+                          <Trash2 className="w-3.5 h-3.5 text-destructive" />
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
               </div>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { type Idea, type InsertIdea, insertIdeaSchema } from "@shared/schema";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { useAdmin } from "@/contexts/admin-context";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -72,7 +73,7 @@ function IdeaForm({ defaultValues, onSubmit, isPending }: { defaultValues?: Part
   );
 }
 
-function IdeaCard({ idea, onEdit, onDelete }: { idea: Idea; onEdit: () => void; onDelete: () => void }) {
+function IdeaCard({ idea, onEdit, onDelete, isAdmin }: { idea: Idea; onEdit: () => void; onDelete: () => void; isAdmin: boolean }) {
   const config = statusConfig[idea.status] ?? statusConfig.raw;
   return (
     <div
@@ -94,10 +95,12 @@ function IdeaCard({ idea, onEdit, onDelete }: { idea: Idea; onEdit: () => void; 
             </span>
           ))}
         </div>
-        <div className="flex gap-1">
-          <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-idea-${idea.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
-          <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-idea-${idea.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
-        </div>
+        {isAdmin && (
+          <div className="flex gap-1">
+            <Button variant="ghost" size="icon" onClick={onEdit} data-testid={`button-edit-idea-${idea.id}`}><Pencil className="w-3.5 h-3.5" /></Button>
+            <Button variant="ghost" size="icon" onClick={onDelete} data-testid={`button-delete-idea-${idea.id}`}><Trash2 className="w-3.5 h-3.5 text-destructive" /></Button>
+          </div>
+        )}
       </div>
     </div>
   );
@@ -105,6 +108,7 @@ function IdeaCard({ idea, onEdit, onDelete }: { idea: Idea; onEdit: () => void; 
 
 export default function Ideas() {
   const { toast } = useToast();
+  const { isAdmin } = useAdmin();
   const [search, setSearch] = useState("");
   const [filterStatus, setFilterStatus] = useState("all");
   const [showDialog, setShowDialog] = useState(false);
@@ -154,9 +158,11 @@ export default function Ideas() {
             <h1 className="text-2xl font-bold text-foreground">Ideas</h1>
             <p className="text-muted-foreground text-sm mt-0.5">Capture, track, and develop your best ideas</p>
           </div>
-          <Button onClick={() => { setEditing(null); setShowDialog(true); }} data-testid="button-add-idea">
-            <Plus className="w-4 h-4 mr-1.5" /> Add Idea
-          </Button>
+          {isAdmin && (
+            <Button onClick={() => { setEditing(null); setShowDialog(true); }} data-testid="button-add-idea">
+              <Plus className="w-4 h-4 mr-1.5" /> Add Idea
+            </Button>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3 mb-8">
@@ -194,7 +200,7 @@ export default function Ideas() {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {items.map(idea => (
-                      <IdeaCard key={idea.id} idea={idea} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />
+                      <IdeaCard key={idea.id} idea={idea} isAdmin={isAdmin} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />
                     ))}
                   </div>
                 </div>
@@ -204,7 +210,7 @@ export default function Ideas() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filtered.map(idea => (
-              <IdeaCard key={idea.id} idea={idea} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />
+              <IdeaCard key={idea.id} idea={idea} isAdmin={isAdmin} onEdit={() => { setEditing(idea); setShowDialog(true); }} onDelete={() => deleteMutation.mutate(idea.id)} />
             ))}
           </div>
         )}

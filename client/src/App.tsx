@@ -9,6 +9,7 @@ import Projects from "@/pages/projects";
 import Ideas from "@/pages/ideas";
 import Links from "@/pages/links";
 import { TopNav } from "@/components/top-nav";
+import { AdminProvider } from "@/contexts/admin-context";
 
 function Router() {
   return (
@@ -25,13 +26,15 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen bg-background text-foreground">
-          <TopNav />
-          <Router />
-        </div>
-        <Toaster />
-      </TooltipProvider>
+      <AdminProvider>
+        <TooltipProvider>
+          <div className="min-h-screen bg-background text-foreground">
+            <TopNav />
+            <Router />
+          </div>
+          <Toaster />
+        </TooltipProvider>
+      </AdminProvider>
     </QueryClientProvider>
   );
 }
