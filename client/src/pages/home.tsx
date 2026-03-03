@@ -28,7 +28,7 @@ const companies = [
   },
   {
     id: "fintilect",
-    name: "Fintilect",
+    name: "Fintilect / Connect Financial",
     shortName: "Fintilect",
     role: "Implementation Project Manager",
     description: "Led cross-functional teams to implement new features for clients. Built iOS apps for credit unions via Xcode, deployed code to remote servers, and scoped new web and mobile projects.",
@@ -39,7 +39,7 @@ const companies = [
   },
   {
     id: "uprightly",
-    name: "Uprightly Spine Care Centers",
+    name: "Uprightly Spine Care Center",
     shortName: "Uprightly",
     role: "Manufacturing Manager",
     description: "Facilitated product assembly and drove design iteration — manufacturing parts for testing, R&D, and production with a focus on precision and efficiency.",
@@ -78,7 +78,8 @@ function ExperienceItem({ company }: { company: typeof companies[0] }) {
             boxShadow: "0 8px 32px rgb(0,0,0)",
           }}
         >
-          <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-1">{company.role}</p>
+          <p className="text-sm font-bold text-foreground mb-1">{company.name}</p>
+          <p className="text-xs font-semibold text-primary uppercase tracking-wider mb-2">{company.role}</p>
           <p className="text-sm text-foreground/80 leading-relaxed">{company.description}</p>
         </div>
       </div>
